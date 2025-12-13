@@ -10,7 +10,7 @@ module.exports = {
     // 1. MODERN THEME
     modern: {
         name: "Modern Clean",
-        fontFace: "Helvetica",
+        fontFace: "Century Gothic",
         titleColor: "363636",      // Dark Grey for titles
         bodyColor: "003366",       // Navy Blue for headers
         bulletColor: "4A4A4A",     // Soft Grey for text
@@ -21,7 +21,7 @@ module.exports = {
 
     vintage: {
         name: "Modern Clean",
-        fontFace: "Helvetica",
+        fontFace: "Century Gothic",
         titleColor: "363636",      // Dark Grey for titles
         bodyColor: "003366",       // Navy Blue for headers
         bulletColor: "4A4A4A",     // Soft Grey for text
@@ -33,7 +33,7 @@ module.exports = {
 
     medical: {
         name: "Modern Clean",
-        fontFace: "Helvetica",
+        fontFace: "Century Gothic",
         titleColor: "363636",      // Dark Grey for titles
         bodyColor: "003366",       // Navy Blue for headers
         bulletColor: "4A4A4A",     // Soft Grey for text
@@ -45,7 +45,7 @@ module.exports = {
 
     leaves: {
         name: "Modern Clean",
-        fontFace: "Helvetica",
+        fontFace: "Century Gothic",
         titleColor: "363636",      // Dark Grey for titles
         bodyColor: "003366",       // Navy Blue for headers
         bulletColor: "4A4A4A",     // Soft Grey for text

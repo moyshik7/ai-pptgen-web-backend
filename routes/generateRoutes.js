@@ -102,13 +102,12 @@ router.post("/", async (req, res) => {
                     x: 0.5,
                     y: 0.5,
                     w: "90%",
-                    h: 1,
+                    h: 0.6, // <--- CHANGED: Reduced height from 1 to 0.6 so the box is tighter
                     fontSize: 25,
                     bold: true,
-                    color: currentTheme.bodyColor, // Dynamic Header Color
+                    color: currentTheme.bodyColor,
                     fontFace: currentTheme.fontFace,
                 })
-
                 // Bullets
                 const bullets = slideData.content.map((txt) => ({
                     text: txt,
@@ -117,11 +116,11 @@ router.post("/", async (req, res) => {
 
                 slide.addText(bullets, {
                     x: 0.5,
-                    y: 1.5,
+                    y: 1.1, // <--- CHANGED: Moved up from 1.5 to 1.1 (Close to the header)
                     w: "90%",
                     h: 5,
                     bullet: true,
-                    color: currentTheme.bulletColor, // Dynamic Text Color
+                    color: currentTheme.bulletColor,
                     fontFace: currentTheme.fontFace,
                     lineSpacing: 30,
                 })
