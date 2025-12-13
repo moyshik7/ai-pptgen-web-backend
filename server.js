@@ -11,6 +11,7 @@ const generateRoutes = require('./routes/generateRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+app.enable('trust proxy');
 
 // Connect to Database
 connectDB();
