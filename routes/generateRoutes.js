@@ -6,6 +6,7 @@ const PptxGenJS = require('pptxgenjs');
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 const Presentation = require('../models/Presentation');
 const authenticateToken = require('../middleware/authMiddleware');
+const THEMES = require('../config/themes');
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
@@ -33,16 +34,17 @@ router.use(authenticateToken);
 
 router.post('/', async (req, res) => {
     try {
-        const { userText } = req.body;
+        const { userText, theme = 'modern' } = req.body;
         const requestingUser = req.user; 
+
+        const currentTheme = THEMES[theme] || THEMES['modern'];
+        const selectedThemeName = THEMES[theme] ? theme : 'modern';
 
         if (!userText) {
             return res.status(400).json({ error: "No text provided" });
         }
-
-        console.log(`[GEN] 1. Request from ${requestingUser.username}: Sending to Gemini...`);
         
-        // 1. AI Generation
+        
         const model = genAI.getGenerativeModel({ 
             model: "gemini-2.5-flash-lite", 
             systemInstruction: SYSTEM_PROMPT 
@@ -60,22 +62,64 @@ router.post('/', async (req, res) => {
             return res.status(500).json({ error: "AI failed to generate valid JSON" });
         }
 
-        // 2. PPTX Generation
-        console.log("[GEN] 2. Generating PPTX file...");
+        
         const pres = new PptxGenJS();
         pres.title = pptData.title;
         pres.author = requestingUser.username;
 
+        pres.defineSlideMaster({
+            title: "MASTER_TITLE",
+            background: { path: currentTheme.titleBg(selectedThemeName) }
+        });
+
+        pres.defineSlideMaster({
+            title: "MASTER_BODY",
+            background: { path: currentTheme.bodyBg(selectedThemeName) }
+        });
+
         pptData.slides.forEach((slideData) => {
-            let slide = pres.addSlide();
+            let slide;
+
             if (slideData.layout === 'TITLE') {
-                slide.background = { color: "F1F1F1" };
-                slide.addText(slideData.title, { x: 0, y: "40%", w: "100%", align: "center", fontSize: 44, bold: true, color: "363636" });
+                slide = pres.addSlide({ masterName: "MASTER_TITLE" });
+                
+                // Use variables from currentTheme
+                slide.addText(slideData.title, { 
+                    x: 0.5, y: "40%", w: "90%", 
+                    align: currentTheme.align, // Dynamic Alignment
+                    fontSize: 44, 
+                    bold: true, 
+                    color: currentTheme.titleColor, // Dynamic Color
+                    fontFace: currentTheme.fontFace // Dynamic Font
+                });
+
             } else {
-                slide.addText(slideData.title, { x: 0.5, y: 0.5, w: "90%", h: 1, fontSize: 32, bold: true, color: "003366" });
-                const bullets = slideData.content.map(txt => ({ text: txt, options: { fontSize: 18, breakLine: true } }));
-                slide.addText(bullets, { x: 0.5, y: 1.5, w: "90%", h: 5, bullet: true, color: "363636" });
+                slide = pres.addSlide({ masterName: "MASTER_BODY" });
+
+                // Header
+                slide.addText(slideData.title, { 
+                    x: 0.5, y: 0.5, w: "90%", h: 1, 
+                    fontSize: 25, 
+                    bold: true, 
+                    color: currentTheme.bodyColor, // Dynamic Header Color
+                    fontFace: currentTheme.fontFace
+                });
+
+                // Bullets
+                const bullets = slideData.content.map(txt => ({ 
+                    text: txt, 
+                    options: { fontSize: 18, breakLine: true } 
+                }));
+                
+                slide.addText(bullets, { 
+                    x: 0.5, y: 1.5, w: "90%", h: 5, 
+                    bullet: true, 
+                    color: currentTheme.bulletColor, // Dynamic Text Color
+                    fontFace: currentTheme.fontFace,
+                    lineSpacing: 30 
+                });
             }
+
             if (slideData.speaker_notes) slide.addNotes(slideData.speaker_notes);
         });
 
@@ -86,7 +130,6 @@ router.post('/', async (req, res) => {
         const filePath = path.join(publicDir, fileName);
 
         await pres.writeFile({ fileName: filePath });
-        console.log(`[GEN] 3. File saved at ${filePath}`);
 
         // 3. Save to MongoDB
         console.log("[GEN] 4. Saving record to MongoDB...");
