@@ -26,7 +26,7 @@ app.use('/api/generate-ppt', generateRoutes); // Generator is at /api/generate-p
 
 // Root Route (Health Check)
 app.get('/', (req, res) => {
-    res.send('Presentation Generator API is Running...');
+    res.send('API is Running...');
 });
 
 // Start Server
