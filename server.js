@@ -10,7 +10,7 @@ const authRoutes = require('./routes/authRoutes');
 const generateRoutes = require('./routes/generateRoutes');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Connect to Database
 connectDB();
