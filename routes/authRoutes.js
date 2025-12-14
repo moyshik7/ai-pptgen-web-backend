@@ -8,18 +8,21 @@ router.post('/login', async (req, res) => {
         const { discordId, username, email, avatar } = req.body;
 
         if (!discordId || !username) {
-            console.error("[AUTH] Login failed: Missing discordId or username");
             return res.status(400).json({ error: "Missing Discord user data" });
         }
-
-        console.log(`[AUTH] Login attempt for user: ${username}`);
 
         // Check if user exists, if not create them (Upsert)
         let user = await User.findOne({ discordId });
         
         if (!user) {
-            console.log(`[AUTH] New user detected. Creating: ${username}`);
-            user = await User.create({ discordId, username, email, avatar });
+            user = await User.create({
+                discordId: discordId,
+                username: username,
+                email: email,
+                avatar: avatar,
+                credits: 5,
+                plan: 'free'
+            });
         } else {
             // Update info in case they changed avatar/email
             user.username = username;
