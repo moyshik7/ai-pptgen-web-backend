@@ -6,6 +6,7 @@ const path = require('path');
 const connectDB = require('./config/db');
 
 const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
 //const generateRoutes = require('./routes/generateRoutes');
 
 const app = express();
@@ -21,6 +22,7 @@ app.use('/downloads', express.static(path.join(__dirname, 'public')));
 
 
 app.use('/api/auth', authRoutes);
+app.use('/api/user', userRoutes);
 //app.use('/api/generate-ppt', generateRoutes);
 app.use("/api/generate", require("./routes/geminiRoutes"))
 app.use("/api/pptx", require("./routes/pptxRoutes"))
