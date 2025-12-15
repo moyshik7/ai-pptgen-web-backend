@@ -1,7 +1,6 @@
 const mongoose = require('mongoose');
 
 const UserSchema = new mongoose.Schema({
-    discordId: { type: String, required: true, unique: true, sparse: true }, //Deprecated
     login: { type: String, required: true, unique: false }, //Google, Discord, Facebook etc
     loginid: { type: String, required: true, unique: true }, //ID from the login provider
     username: { type: String, required: true },

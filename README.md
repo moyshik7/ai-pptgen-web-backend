@@ -269,65 +269,7 @@ Converts a user's text prompt into structured PowerPoint JSON using Gemini AI.
 
 ---
 
-### PPTX Routes
-
-#### Generate PowerPoint from Slide JSON
-```
-POST /api/pptx/
-Authorization: Bearer <jwt_token>
-Content-Type: application/json
-```
-Converts structured slide JSON into a downloadable PPTX file.
-
-**Request Body:**
-```json
-{
-  "slideData": {
-    "title": "Machine Learning in Healthcare",
-    "slides": [
-      {
-        "layout": "TITLE",
-        "title": "Machine Learning in Healthcare",
-        "speaker_notes": "Introduction"
-      },
-      {
-        "layout": "BODY",
-        "title": "Overview",
-        "type": "BULLETS",
-        "content": ["Point 1", "Point 2"],
-        "speaker_notes": "Body content"
-      }
-    ]
-  },
-  "theme": "modern",
-  "promptUsed": "Create a presentation about machine learning"
-}
-```
-
-**Query Parameters:**
-| Parameter | Type | Default | Required | Description |
-|-----------|------|---------|----------|-------------|
-| `slideData` | object | - | Yes | Complete slide structure with title and slides array |
-| `theme` | string | "modern" | No | Theme name: modern, gradient, leaves, medical, vintage |
-| `promptUsed` | string | "" | No | Original prompt for record keeping |
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "Presentation generated successfully",
-  "presentationId": "presentation_id",
-  "downloadUrl": "http://localhost:3000/downloads/presentation_1702400000000.pptx"
-}
-```
-
-**Error Responses:**
-- `400` - No slide data provided
-- `401` - User not authenticated
-- `404` - User not found
-- `500` - Server error during PPTX generation
-
-**Slide Formats:**
+## Slide Formats:
 
 **TITLE Layout:**
 ```json
