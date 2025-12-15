@@ -9,7 +9,7 @@ const UserSchema = new mongoose.Schema({
     createdAt: { type: Date, default: Date.now },
     plan: { type: String, enum: ['free', 'pro', "ultra", "ons"], default: 'free' },
     validity: { type: Date },
-    credits: { type: Number, default: 0 },
+    credits: { type: Number, default: 5 },
     free_credits: { type: Number, default: 5 },
 });
 
