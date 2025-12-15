@@ -7,9 +7,9 @@ const PresentationSchema = new mongoose.Schema({
         required: true 
     },
     title: { type: String, required: true },
-    promptUsed: { type: String }, // To remember what user asked
-    filePath: { type: String },   // Where the file is saved locally
-    slideData: { type: Object },  // Store the raw JSON from AI
+    promptUsed: { type: String },
+    filePath: { type: String },
+    slideData: { type: Object },
     createdAt: { type: Date, default: Date.now }
 });
 

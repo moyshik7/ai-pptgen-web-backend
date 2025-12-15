@@ -80,16 +80,18 @@ router.get('/callback', async (req, res) => {
         console.log("[AUTH] Fetched Discord user:", username);
 
         // Check if user exists, if not create them (Upsert)
-        let user = await User.findOne({ discordId });
+        let user = await User.findOne({ login: 'Discord', loginid: discordId });
         
         if (!user) {
             console.log("[AUTH] New user detected, creating account...");
             user = await User.create({
+                login: 'Discord',
+                loginid: discordId,
                 discordId: discordId,
                 username: username,
                 email: email,
                 avatar: avatar ? `https://cdn.discordapp.com/avatars/${discordId}/${avatar}.png` : null,
-                credits: 5,
+                free_credits: 5,
                 plan: 'free'
             });
             console.log("[AUTH] User created:", user.username);
