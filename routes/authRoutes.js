@@ -90,7 +90,6 @@ router.get('/callback', async (req, res) => {
             user = await User.create({
                 login: 'Discord',
                 loginid: discordId,
-                discordId: discordId,
                 username: username,
                 email: email,
                 avatar: avatar ? `https://cdn.discordapp.com/avatars/${discordId}/${avatar}.png` : null,
@@ -111,7 +110,7 @@ router.get('/callback', async (req, res) => {
         const jwtToken = jwt.sign(
             { 
                 id: user._id, 
-                discordId: user.discordId, 
+                loginId: user.discordId, 
                 username: user.username 
             }, 
             process.env.JWT_SECRET, 

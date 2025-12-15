@@ -29,7 +29,6 @@ router.get("/", async (req, res) => {
             user: {
                 id: user._id,
                 username: user.username,
-                discordId: user.discordId,
                 email: user.email,
                 avatar: user.avatar,
                 plan: user.plan,

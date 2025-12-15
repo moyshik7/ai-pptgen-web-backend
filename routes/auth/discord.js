@@ -96,7 +96,7 @@ router.get('/callback', async (req, res) => {
         const jwtToken = jwt.sign(
             { 
                 id: user._id, 
-                discordId: user.discordId, 
+                loginId: user.discordId, 
                 username: user.username 
             }, 
             process.env.JWT_SECRET, 

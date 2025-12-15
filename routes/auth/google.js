@@ -84,7 +84,6 @@ router.get('/callback', async (req, res) => {
             user = await User.create({
                 login: 'Google',
                 loginid: googleId,
-                discordId: googleId, // Keep for backwards compatibility
                 username: username || email.split('@')[0],
                 email: email,
                 avatar: avatar || null,
@@ -103,7 +102,7 @@ router.get('/callback', async (req, res) => {
         const jwtToken = jwt.sign(
             { 
                 id: user._id, 
-                discordId: user.loginid, // Use loginid for all auth methods
+                loginId: user.loginid, // Use loginid for all auth methods
                 username: user.username 
             }, 
             process.env.JWT_SECRET, 
