@@ -24,9 +24,13 @@ app.use('/api/auth/discord', require('./routes/auth/discord'));
 app.use('/api/user', userRoutes);
 app.use("/api/generate", require("./routes/geminiRoutes"))
 
+
+app.use('/api/users', require('./routes/user/route'));
+app.use('/api/slides', require('./routes/slides/route'));
+
 // Root Route (Health Check)
 app.get('/', (req, res) => {
-    res.send('API is Running...');
+    res.send('🥺 Nezuko-chan pwease appwoveee 🥺 UwU');
 });
 
 
