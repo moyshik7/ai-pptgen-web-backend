@@ -5,7 +5,6 @@ const cors = require('cors');
 const path = require('path');
 const connectDB = require('./config/db');
 
-const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 //const generateRoutes = require('./routes/generateRoutes');
 
@@ -20,8 +19,6 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use('/downloads', express.static(path.join(__dirname, 'public')));
 
-
-app.use('/api/auth', authRoutes); // Deprecated: Use /api/auth/discord instead
 app.use('/api/auth/google', require('./routes/auth/google'));
 app.use('/api/auth/discord', require('./routes/auth/discord'));
 app.use('/api/user', userRoutes);

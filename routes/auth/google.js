@@ -95,7 +95,6 @@ router.get('/callback', async (req, res) => {
             user.username = username || user.username;
             user.avatar = avatar || user.avatar;
             await user.save();
-            console.log("[AUTH-GOOGLE] User updated:", user.username);
         }
 
         // Generate JWT Token
