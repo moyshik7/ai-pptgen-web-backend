@@ -22,8 +22,6 @@ router.post('/login', async (req, res) => {
             `&response_type=code` +
             `&scope=openid%20email%20profile`;
 
-        console.log("[AUTH-GOOGLE] Generated Google OAuth URL");
-
         res.json({
             authUrl: authUrl
         });
@@ -37,8 +35,6 @@ router.post('/login', async (req, res) => {
 router.get('/callback', async (req, res) => {
     try {
         const { code } = req.query;
-
-        console.log("[AUTH-GOOGLE] Query params:", req.query);
 
         if (!code) {
             return res.status(400).json({ error: "Missing authorization code" });
@@ -80,7 +76,6 @@ router.get('/callback', async (req, res) => {
         let user = await User.findOne({ login: 'Google', loginid: googleId });
         
         if (!user) {
-            console.log("[AUTH-GOOGLE] New user detected, creating account...");
             user = await User.create({
                 login: 'Google',
                 loginid: googleId,

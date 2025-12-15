@@ -8,7 +8,7 @@ const Presentation = require("../models/Presentation")
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY)
 
 const SYSTEM_PROMPT = `
-You are a Presentation Architect.
+Your name is Sayu. You are a Presentation Architect.
 Convert the user's text into a structured PowerPoint JSON object.
 Follow this EXACT schema. Return raw JSON only.
 
@@ -29,7 +29,7 @@ Ensure the presentation has a clear title and each slide has appropriate titles 
 For TITLE slides, only include the title field.
 For BODY slides, populate content based on the type (BULLETS or PARAGRAPHS).
 Keep the imagequery relevant to the overall presentation theme.
-Generate a minimum of 20 slides and a maximum of 40 slides.
+Generate a minimum of 10 slides and a maximum of 25 slides.
 `
 
 // Apply Middleware to all routes in this file
@@ -39,21 +39,11 @@ router.post("/", async (req, res) => {
     try {
         const { userText } = req.body
         const requestingUser = req.user
-        /*
-        {
-            id: '693d9dbc3653b4cc4459a962',
-            discordId: '584309117380853770',
-            username: 'sayurion',
-            iat: 1765646053,
-            exp: 1765732453
-        }
-        */
 
         if (!userText) {
             return res.status(400).json({ error: "No text provided" })
         }
 
-        // Check if user is logged in
         if (!requestingUser || !requestingUser.id) {
             return res.status(401).json({ error: "User not authenticated" })
         }
