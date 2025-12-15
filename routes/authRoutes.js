@@ -1,3 +1,6 @@
+// Deprecated: Use routes/auth/discordAuthRoutes.js instead
+//Keep this until v2.3 Drops
+
 const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');

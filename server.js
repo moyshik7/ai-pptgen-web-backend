@@ -6,7 +6,6 @@ const path = require('path');
 const connectDB = require('./config/db');
 
 const authRoutes = require('./routes/authRoutes');
-const googleAuthRoutes = require('./routes/auth/googleAuthRoutes');
 const userRoutes = require('./routes/userRoutes');
 //const generateRoutes = require('./routes/generateRoutes');
 
@@ -22,8 +21,9 @@ app.use(bodyParser.json());
 app.use('/downloads', express.static(path.join(__dirname, 'public')));
 
 
-app.use('/api/auth', authRoutes);
-app.use('/api/auth/google', googleAuthRoutes);
+app.use('/api/auth', authRoutes); // Deprecated: Use /api/auth/discord instead
+app.use('/api/auth/google', require('./routes/auth/google'));
+app.use('/api/auth/discord', require('./routes/auth/discord'));
 app.use('/api/user', userRoutes);
 app.use("/api/generate", require("./routes/geminiRoutes"))
 

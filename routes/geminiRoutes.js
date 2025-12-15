@@ -29,6 +29,7 @@ Ensure the presentation has a clear title and each slide has appropriate titles 
 For TITLE slides, only include the title field.
 For BODY slides, populate content based on the type (BULLETS or PARAGRAPHS).
 Keep the imagequery relevant to the overall presentation theme.
+Generate a minimum of 20 slides and a maximum of 40 slides.
 `
 
 // Apply Middleware to all routes in this file

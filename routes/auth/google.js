@@ -13,8 +13,6 @@ if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET || !GOOGLE_REDIRECT_URI) {
     console.error("[AUTH-GOOGLE] Missing required Google OAuth environment variables");
 }
 
-console.log("[AUTH-GOOGLE] Google OAuth configured with redirect URI:", GOOGLE_REDIRECT_URI);
-
 // Login endpoint - Returns Google OAuth URL
 router.post('/login', async (req, res) => {
     try {
@@ -36,7 +34,7 @@ router.post('/login', async (req, res) => {
 });
 
 // OAuth Callback endpoint
-router.get('/google/callback', async (req, res) => {
+router.get('/callback', async (req, res) => {
     try {
         const { code } = req.query;
 
@@ -45,9 +43,6 @@ router.get('/google/callback', async (req, res) => {
         if (!code) {
             return res.status(400).json({ error: "Missing authorization code" });
         }
-
-        console.log("[AUTH-GOOGLE] Received OAuth callback with code:", code);
-        console.log("[AUTH-GOOGLE] Using redirect URI:", GOOGLE_REDIRECT_URI);
 
         // Exchange code for access token
         const tokenResponse = await axios.post(
@@ -81,8 +76,6 @@ router.get('/google/callback', async (req, res) => {
         const googleUser = userResponse.data;
         const { sub: googleId, name: username, email, picture: avatar } = googleUser;
 
-        console.log("[AUTH-GOOGLE] Fetched Google user:", username);
-
         // Check if user exists, if not create them (Upsert)
         let user = await User.findOne({ login: 'Google', loginid: googleId });
         
@@ -91,13 +84,13 @@ router.get('/google/callback', async (req, res) => {
             user = await User.create({
                 login: 'Google',
                 loginid: googleId,
+                discordId: googleId, // Keep for backwards compatibility
                 username: username || email.split('@')[0],
                 email: email,
                 avatar: avatar || null,
                 free_credits: 5,
                 plan: 'free'
             });
-            console.log("[AUTH-GOOGLE] User created:", user.username);
         } else {
             // Update info in case they changed avatar/name
             user.username = username || user.username;
@@ -110,14 +103,13 @@ router.get('/google/callback', async (req, res) => {
         const jwtToken = jwt.sign(
             { 
                 id: user._id, 
-                discordId: user.discordId, 
+                discordId: user.loginid, // Use loginid for all auth methods
                 username: user.username 
             }, 
             process.env.JWT_SECRET, 
             { expiresIn: '24h' }
         );
 
-        console.log("[AUTH-GOOGLE] JWT token generated for user:", user.username);
 
         res.json({
             success: true,
@@ -125,13 +117,12 @@ router.get('/google/callback', async (req, res) => {
             user: {
                 id: user._id,
                 username: user.username,
-                discordId: user.discordId,
+                login: user.login,
+                loginid: user.loginid,
                 email: user.email,
                 avatar: user.avatar
             }
         });
-
-        console.log("[AUTH-GOOGLE] OAuth callback successful for user:", user.username);
 
     } catch (error) {
         console.error("[AUTH-GOOGLE] OAuth Callback Error:", error.response?.data || error.message);

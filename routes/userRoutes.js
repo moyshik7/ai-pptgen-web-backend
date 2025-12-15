@@ -34,6 +34,7 @@ router.get("/", async (req, res) => {
                 avatar: user.avatar,
                 plan: user.plan,
                 credits: user.credits,
+                free_credits: user.free_credits,
                 validity: user.validity,
                 createdAt: user.createdAt,
             },
