@@ -1,6 +1,6 @@
 const express = require("express")
 const router = express.Router()
-const authenticateToken = require("../../middleware/authenticateToken")
+const authenticateToken = require("../../middleware/authMiddleware")
 const User = require("../models/User")
 const Presentation = require("../models/Presentation")
 
