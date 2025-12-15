@@ -26,7 +26,7 @@ app.use("/api/generate", require("./routes/geminiRoutes"))
 
 
 app.use('/api/users', require('./routes/user/route'));
-app.use('/api/slides', require('./routes/slides/route'));
+app.use('/api/slides', require('./routes/user/slides/route'));
 
 // Root Route (Health Check)
 app.get('/', (req, res) => {
