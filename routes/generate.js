@@ -54,13 +54,22 @@ router.post("/", async (req, res) => {
         }
 
         // Check if user has enough credits
-        const requiredCredits = 1;
+        const requiredCredits = 1
+        const freeCredits = user.free_credits || 0
+        const paidCredits = user.credits || 0
 
-        if (user.credits === undefined || user.credits === null || user.credits < requiredCredits) {
-            return res.status(402).json({ 
+        // Determine which credits to use
+        let useFreeCredits = false
+        if (freeCredits >= requiredCredits) {
+            useFreeCredits = true
+        } else if (paidCredits >= requiredCredits) {
+            useFreeCredits = false
+        } else {
+            return res.status(402).json({
                 error: "Insufficient credits",
-                currentCredits: user.credits || 0,
-                requiredCredits: requiredCredits
+                currentFreeCredits: freeCredits,
+                currentPaidCredits: paidCredits,
+                requiredCredits: requiredCredits,
             })
         }
 
@@ -73,7 +82,7 @@ router.post("/", async (req, res) => {
         const responseText = result.response.text()
         const cleanedJson = responseText.replace(/```json|```/g, "").trim()
 
-        let pptData;
+        let pptData
         try {
             pptData = JSON.parse(cleanedJson)
         } catch (e) {
@@ -84,7 +93,11 @@ router.post("/", async (req, res) => {
         }
 
         // Deduct credits after successful generation
-        user.credits -= requiredCredits
+        if (useFreeCredits) {
+            user.free_credits -= requiredCredits
+        } else {
+            user.credits -= requiredCredits
+        }
         await user.save()
 
         // Save to MongoDB with timestamp
@@ -110,7 +123,6 @@ router.post("/", async (req, res) => {
 })
 
 module.exports = router
-
 
 /*
 pptData Example Response:

@@ -22,7 +22,7 @@ app.use('/downloads', express.static(path.join(__dirname, 'public')));
 app.use('/api/auth/google', require('./routes/auth/google'));
 app.use('/api/auth/discord', require('./routes/auth/discord'));
 app.use('/api/user', userRoutes);
-app.use("/api/generate", require("./routes/geminiRoutes"))
+app.use("/api/generate", require("./routes/generate"))
 
 
 app.use('/api/users', require('./routes/user/route'));
